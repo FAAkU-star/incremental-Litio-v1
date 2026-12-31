@@ -18,7 +18,11 @@ public class Bucket : MonoBehaviour
         Changed?.Invoke(); //dispara el evento Changed si hay suscriptores
     }
 
-
+    public void Upgrade(int extra)
+    {
+        capacity += extra;
+        Changed?.Invoke();
+    }
 
     //saca el agua del balde y devuelve la cantidad de agua que habia
     public int Pour(int MaxAmount)
@@ -28,4 +32,6 @@ public class Bucket : MonoBehaviour
         Changed?.Invoke(); 
         return Amount;
     }
+
+
 }

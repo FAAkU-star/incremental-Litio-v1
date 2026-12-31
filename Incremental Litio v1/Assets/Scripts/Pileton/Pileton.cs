@@ -1,3 +1,4 @@
+using NUnit.Framework;
 using System;
 using UnityEngine;
 
@@ -15,5 +16,16 @@ public class Pileton : MonoBehaviour, IInteractable
         if (amount <= 0) return;
         litters += amount;
         changed?.Invoke();
+    }
+
+    //saca litros solo si hay suficientes
+    public bool TryTake(int amount)
+    {
+        if (litters < amount) return false;
+        {
+            litters -= amount;
+            changed?.Invoke();
+            return true;
+        }
     }
 }
