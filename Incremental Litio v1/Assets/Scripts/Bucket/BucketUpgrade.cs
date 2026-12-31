@@ -27,7 +27,7 @@ public class BucketUpgrade : MonoBehaviour
 
     private void Refresh()
     {
-        label.text = $"Balde +5 (${Cost}) Plata: ${wallet.Money}";
+        label.text = $"Balde +5 (${Cost})";
         button.interactable = wallet.Money >= Cost;
     }
 }
