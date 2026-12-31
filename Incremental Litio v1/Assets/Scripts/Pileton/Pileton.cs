@@ -1,13 +1,19 @@
+using System;
 using UnityEngine;
 
 public class Pileton : MonoBehaviour, IInteractable
 {
     [SerializeField] private int capacity = 100;
-    private int litters;
+    public event Action changed; //evento que se dispara cuando cambia la cantidad de agua del pileton
+    public int litters { get; private set; }
+    public int Capacity => capacity;
 
     public void Interact(Bucket bucket)
     {
-        litters += bucket.Pour(capacity - litters); // saca el agua del balde y la pone en el pileton
-        Debug.Log($"Pileton: {litters}/{capacity}- Balde: {bucket.litters}");
+        int amount = bucket.Pour(capacity - litters); // saca el agua del balde y la pone en el pileton
+
+        if (amount <= 0) return;
+        litters += amount;
+        changed?.Invoke();
     }
 }

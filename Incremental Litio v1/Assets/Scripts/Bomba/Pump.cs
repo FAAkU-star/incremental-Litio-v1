@@ -23,8 +23,5 @@ public class Pump : MonoBehaviour, IInteractable
         } 
         bucket.Fill();
         nextInteractionTime = Time.time + cooldown;
-        Debug.Log($"Balde: {bucket.litters}");
-        //litters++;
-       // Debug.Log($"balde: {litters}/{MaxLitters}");
     }
 }
